@@ -1,0 +1,12 @@
+services:
+  signal-api:
+    image: bbernhard/signal-cli-rest-api:latest
+    environment:
+      - MODE=native
+      # Receive messages once a day to keep the account active.
+      - AUTO_RECEIVE_SCHEDULE=0 22 * * *
+    volumes:
+      - ./signal-data:/home/.local/share/signal-cli
+    ports:
+      - "8090:8080"
+    restart: unless-stopped

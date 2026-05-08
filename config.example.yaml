@@ -1,0 +1,18 @@
+signal:
+  # URL of the signal-cli REST API container (see docker-compose.yml)
+  api_url: "http://localhost:8090"
+  # Phone number registered with Signal (the bot's number)
+  number: "+15550001111"
+  # Phone numbers allowed to send commands AND receive notifications
+  recipients:
+    - "+15559998888"
+
+gitea:
+  url: "https://gitea.example.com"
+  token: "your-gitea-api-token"
+
+webhook:
+  # Address the bot's HTTP server listens on for Gitea webhooks
+  listen_addr: ":8080"
+  # Must match the secret set in Gitea → Repository → Settings → Webhooks
+  secret: "your-webhook-secret"
