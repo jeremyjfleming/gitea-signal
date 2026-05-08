@@ -8,9 +8,9 @@ import (
 
 type Config struct {
 	Signal struct {
-		APIURL     string   `yaml:"api_url"`
-		Number     string   `yaml:"number"`
-		Recipients []string `yaml:"recipients"`
+		APIURL  string `yaml:"api_url"`
+		Number  string `yaml:"number"`
+		GroupID string `yaml:"group_id"`
 	} `yaml:"signal"`
 	Gitea struct {
 		URL   string `yaml:"url"`

@@ -106,7 +106,7 @@ func (b *Bot) handleWebhook(w http.ResponseWriter, r *http.Request) {
 		log.Printf("webhook: failed to parse %s event: %v", event, err)
 	}
 	if msg != "" {
-		if err := b.signal.SendMessage(r.Context(), b.cfg.Signal.Recipients, msg); err != nil {
+		if err := b.signal.SendMessage(r.Context(), msg); err != nil {
 			log.Printf("webhook: failed to send signal message: %v", err)
 		}
 	}

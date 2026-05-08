@@ -1,11 +1,13 @@
 signal:
   # URL of the signal-cli REST API container (see docker-compose.yml)
-  api_url: "http://localhost:8090"
+  # Use "http://signal-api:8080" when running via docker compose, "http://localhost:8090" otherwise.
+  api_url: "http://signal-api:8080"
   # Phone number registered with Signal (the bot's number)
   number: "+15550001111"
-  # Phone numbers allowed to send commands AND receive notifications
-  recipients:
-    - "+15559998888"
+  # Group ID the bot listens to and posts into.
+  # Retrieve it after adding the bot to a group:
+  #   curl http://localhost:8090/v1/groups/+15550001111
+  group_id: "base64groupid=="
 
 gitea:
   url: "https://gitea.example.com"

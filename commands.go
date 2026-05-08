@@ -18,15 +18,6 @@ func newBot(cfg *Config, sc *SignalClient, gc *GiteaClient) *Bot {
 	return &Bot{cfg: cfg, signal: sc, gitea: gc}
 }
 
-func (b *Bot) isAuthorized(source string) bool {
-	for _, r := range b.cfg.Signal.Recipients {
-		if r == source {
-			return true
-		}
-	}
-	return false
-}
-
 func (b *Bot) receiveMessages(ctx context.Context) {
 	ch := make(chan IncomingMessage, 16)
 	go b.signal.Receive(ctx, ch)
@@ -35,9 +26,8 @@ func (b *Bot) receiveMessages(ctx context.Context) {
 		case <-ctx.Done():
 			return
 		case msg := <-ch:
-			if !b.isAuthorized(msg.Source) {
-				log.Printf("ignoring message from unauthorized number: %s", msg.Source)
-				continue
+			if msg.GroupID != b.cfg.Signal.GroupID {
+				continue // ignore messages not from the configured group
 			}
 			log.Printf("command from %s: %s", msg.Source, msg.Message)
 			reply, err := b.handleCommand(ctx, msg.Message)
@@ -47,7 +37,7 @@ func (b *Bot) receiveMessages(ctx context.Context) {
 			if reply == "" {
 				continue
 			}
-			if err := b.signal.SendMessage(ctx, []string{msg.Source}, reply); err != nil {
+			if err := b.signal.SendMessage(ctx, reply); err != nil {
 				log.Printf("failed to send reply: %v", err)
 			}
 		}

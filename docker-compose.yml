@@ -10,3 +10,13 @@ services:
     ports:
       - "8090:8080"
     restart: unless-stopped
+
+  bot:
+    build: .
+    volumes:
+      - ./config.yaml:/config/config.yaml:ro
+    ports:
+      - "8080:8080"
+    depends_on:
+      - signal-api
+    restart: unless-stopped
